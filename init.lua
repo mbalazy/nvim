@@ -15,6 +15,7 @@ require("util.file_from_commit")
 require("util.copy_diag")
 require("util.copy_filename")
 require("util.transparent_ui")
+require("util.tour")
 
 require("config.ui")
 
