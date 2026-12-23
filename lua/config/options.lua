@@ -26,6 +26,17 @@ opt.guicursor = "n-v-c:block,i-ci-ve:block,r-cr:hor20,o:hor50,a:Cursor/lCursor,s
 
 -- behaviour
 opt.clipboard = "unnamedplus" -- use the system clipboard
+-- Pinned to the system binaries: in a Tern pane opened through a remote
+-- connection PATH starts with a `pbcopy` shim that copies through the pane's
+-- terminal, and Neovim runs its provider without one, so the copy was lost.
+if vim.fn.executable("/usr/bin/pbcopy") == 1 then
+	vim.g.clipboard = {
+		name = "pbcopy",
+		copy = { ["+"] = "/usr/bin/pbcopy", ["*"] = "/usr/bin/pbcopy" },
+		paste = { ["+"] = "/usr/bin/pbpaste", ["*"] = "/usr/bin/pbpaste" },
+		cache_enabled = 0,
+	}
+end
 opt.swapfile = false
 opt.backup = false
 opt.undodir = vim.fn.expand("~/.vim/undodir")
