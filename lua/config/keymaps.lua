@@ -39,6 +39,12 @@ end, { desc = "Copy line number", silent = true })
 keymap.set("n", "<leader>Yp", "<cmd>CopyFilePath<CR>", { desc = "Copy file path", silent = true })
 keymap.set("n", "<leader>YP", "<cmd>CopyFileAbsolutePath<CR>", { desc = "Copy absolute path", silent = true })
 
+-- References for pasting to an agent: path:line(s), with or without the code
+keymap.set({ "n", "x" }, "<leader>Yr", function() require("util.copy_ref").location() end, { desc = "Copy path:line reference" })
+keymap.set({ "n", "x" }, "<leader>Yc", function() require("util.copy_ref").location_with_code() end, { desc = "Copy reference with code" })
+keymap.set("n", "<leader>Yd", function() require("util.copy_ref").line_diagnostics() end, { desc = "Copy diagnostics on this line" })
+keymap.set("n", "<leader>Yq", function() require("util.copy_ref").quickfix() end, { desc = "Copy quickfix list" })
+
 keymap.set("n", "<A-h>", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
 keymap.set("n", "<A-l>", "<cmd>bnext<CR>", { silent = true, desc = "Next buffer" })
 
