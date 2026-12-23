@@ -20,6 +20,16 @@ keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file", silent = true }
 
 keymap.set("n", "<leader>p", "ggVGp<CR>", { desc = "Paste in whole file", silent = true })
 keymap.set("n", "<leader>x", "<cmd>tabclose<CR>", { desc = "Close tab", silent = true })
+keymap.set("n", "<leader>o", function() require("util.open_path").open() end, { desc = "Open path in new tab" })
+keymap.set("n", "<leader>O", function()
+	-- Reveal the current file in Finder (open -R selects it); a file-less buffer opens the cwd
+	local file = vim.api.nvim_buf_get_name(0)
+	if file ~= "" and vim.uv.fs_stat(file) then
+		vim.system({ "open", "-R", file })
+	else
+		vim.system({ "open", vim.fn.getcwd() })
+	end
+end, { desc = "Reveal in Finder" })
 
 -- Copy filename utilities
 keymap.set("n", "<leader>Yf", "<cmd>CopyFilename<CR>", { desc = "Copy filename", silent = true })
