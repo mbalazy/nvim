@@ -178,3 +178,29 @@ Szczegóły w `PLUGIN_ALTERNATIVES.md` sekcja 11. W skrócie: diffview-plus, tok
 bufferline, avante wyłączone (pm `nvim-2`), conform + nvim-lint zamiast efm, ui2 zamiast noice,
 dodane mini.ai, treesitter-context, flash, grug-far. Punkt 5 (kolizja `<C-s>` blink z
 wbudowanym signature help 0.12) nie ruszony - czeka na decyzję.
+
+## Runda 6 (2026-12-23) - Neovim 0.13, trasa po kodzie, most do Claude Code
+
+- **Neovim 0.12.6 -> 0.13.0** (brew; formuła jest przypięta: `brew unpin`, upgrade, `brew pin`).
+  Config przetestowany najpierw na tarballu 0.13.0. Dwie zmiany: czas wyświetlania komunikatów
+  ui2 przeszedł z `msg.msg.timeout` do opcji `messagesopt` (bez tego start kończył się błędem),
+  `vim.hl.on_yank` -> `vim.hl.hl_op`. `autoread` na obserwatorach plików działa bez zmiany fokusu.
+- **Trasa po kodzie**: `lua/util/tour.lua`, komenda `:Tour [nazwa|ścieżka]`, trasy w
+  `~/.local/state/nvim/tours/*.json` (format w nagłówku modułu). Pisze je skill `code-tour`.
+  Trasa z plikiem lub linią spoza zakresu jest odrzucana z listą problemów.
+- **Most do Claude Code**: `coder/claudecode.nvim` z `terminal.provider = "none"` - nvim wystawia
+  protokół IDE, sesja z osobnej karty łączy się przez `/ide` albo `claude --ide`. Klawisze pod
+  `<leader>a`. Przepływ diffów nie był testowany.
+- **Kopiowanie odwołań**: `lua/util/copy_ref.lua`, `<leader>Yr` (ścieżka:linie), `Yc` (z kodem),
+  `Yd` (diagnostyka z linii), `Yq` (quickfix).
+- **snacks**: `words` włączone (`]]` / `[[`), `gai` / `gao` (hierarchia wywołań), lista PR-ów pod
+  `<leader>gh` / `gH`. Plugin przypięty do wydania 2.32.0: commit `dee45c3` na main usunął lokalny
+  helper `wrap`, a zostawił wywołanie w `picker/source/lsp/init.lua` - pickery hierarchii wywołań
+  kończyły się błędem "attempt to call global 'wrap'". Przypięcie do zdjęcia po poprawce w main.
+- **which-key**: nazwy grup z krótkim opisem, zarejestrowane dla trybu normalnego i wizualnego.
+- **ESLint**: `eslint-lsp` był włączony w `vim.lsp.enable`, ale nie był zainstalowany. Dopisany do
+  `ensure_installed`. Przełącznik flat config ustawiany per root w `before_init`: projekt z samym
+  `.eslintrc*` na ESLint 9 potrzebuje `useFlatConfig = false`.
+- **Mason**: doinstalowane flake8, hadolint, cpplint, fixjson, clang-format.
+- Aktualizacja 21 pluginów. Po `Lazy update` w trybie headless parsery treesittera trzeba
+  zaktualizować osobno (`require('nvim-treesitter').update():wait()`).
