@@ -5,6 +5,10 @@ local win_height = 0.88
 
 return {
   "folke/snacks.nvim",
+  -- Release 2.32.0. The next commit on main (dee45c3) removed the local `wrap` helper
+  -- but left a caller in picker/source/lsp/init.lua, which breaks the call hierarchy
+  -- pickers with "attempt to call global 'wrap'". Drop the pin once main is fixed.
+  commit = "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
   priority = 1000,
   lazy = false,
   opts = {
@@ -94,7 +98,8 @@ return {
     scope = { enabled = true },
     scroll = { enabled = false },
     statuscolumn = { enabled = true },
-    words = { enabled = false },
+    words = { enabled = true },
+    gh = {},
     scratch = { enabled = false },
     styles = {
       notification = {
@@ -157,6 +162,8 @@ return {
     { "<leader>gd", function() Snacks.picker.git_status() end, desc = "Git Status" },
     { "<leader>go", function() Snacks.picker.git_stash() end, desc = "Show Stash" },
     { "<leader>gD", function() Snacks.picker.git_diff() end, desc = "Git Diff (Hunks)" },
+    { "<leader>gh", function() Snacks.picker.gh_pr() end, desc = "GitHub Pull Requests (open)" },
+    { "<leader>gH", function() Snacks.picker.gh_pr({ state = "all" }) end, desc = "GitHub Pull Requests (all)" },
     -- { "<leader>gf", function() Snacks.picker.git_log_file() end, desc = "Git Log File" },
     -- Grep
     -- { "<leader>sb", function() Snacks.picker.lines() end, desc = "Buffer Lines" },
@@ -194,6 +201,8 @@ return {
     { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
     { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
     { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
+    { "gai", function() Snacks.picker.lsp_incoming_calls() end, desc = "C[a]lls Incoming" },
+    { "gao", function() Snacks.picker.lsp_outgoing_calls() end, desc = "C[a]lls Outgoing" },
     { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
     { "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols" },
     { "<leader>lR", function() Snacks.rename.rename_file() end, desc = "Rename File" },
@@ -209,8 +218,8 @@ return {
     { "<leader>un", function() Snacks.notifier.hide() end, desc = "Dismiss All Notifications" },
     { "<c-/>",      function() Snacks.terminal() end, desc = "Toggle Terminal" },
     { "<c-_>",      function() Snacks.terminal() end, desc = "which_key_ignore" },
-    -- { "]]",         function() Snacks.words.jump(vim.v.count1) end, desc = "Next Reference", mode = { "n", "t" } },
-    -- { "[[",         function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev Reference", mode = { "n", "t" } },
+    { "]]",         function() Snacks.words.jump(vim.v.count1) end, desc = "Next Reference", mode = { "n", "t" } },
+    { "[[",         function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev Reference", mode = { "n", "t" } },
   },
   init = function()
     vim.api.nvim_create_autocmd("User", {
