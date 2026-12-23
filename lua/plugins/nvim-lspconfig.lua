@@ -11,12 +11,30 @@ local config = function()
 	-- ESLint setup for modern projects with eslint.config.js (flat config)
 	vim.lsp.config("astro", {})
 
+	-- The flat-config switch is one value for the whole server, and ESLint 9 reads
+	-- flat config unless told otherwise. A project that ships only .eslintrc* needs
+	-- it off, or the server reports "Could not find config file".
+	local eslint_base_before_init = vim.lsp.config.eslint.before_init
 	vim.lsp.config("eslint", {
 		filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "astro" },
+		before_init = function(params, config)
+			if eslint_base_before_init then
+				eslint_base_before_init(params, config)
+			end
+			local root = config.root_dir
+			if not root then
+				return
+			end
+			local function has(pattern)
+				return #vim.fn.glob(root .. "/" .. pattern, true, true) > 0
+			end
+			local flat = has("eslint.config.*") or not has(".eslintrc*")
+			-- ESLint 8.57+ reads the top-level key, 8.21-8.56 the experimental one.
+			config.settings.useFlatConfig = flat
+			config.settings.experimental = config.settings.experimental or {}
+			config.settings.experimental.useFlatConfig = flat
+		end,
 		settings = {
-			experimental = {
-				useFlatConfig = true,
-			},
 			codeAction = {
 				disableRuleComment = {
 					enable = true,

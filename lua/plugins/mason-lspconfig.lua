@@ -29,6 +29,7 @@ local mason_lspconfig = {
 			"dockerls",
 			"astro",
 			"vtsls",
+			"eslint",
 			"vue_ls",
 		},
 		-- servers are enabled explicitly in nvim-lspconfig.lua
