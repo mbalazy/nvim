@@ -18,24 +18,33 @@ return {
 		local session = require("config.sessions")
 		local ts = require("util.typescript")
 		wk.add({
+			-- Group names for normal AND visual mode: a group registered for one mode
+			-- shows up in the other as a bare "+2 keymaps".
+			{
+				mode = { "n", "x" },
+				{ "<leader>a", group = "Claude Code: send selection, add file, diffs" },
+				{ "<leader>b", group = "Buffer: delete, close others" },
+				{ "<leader>d", group = "Diffview: changes, file history, compare branch" },
+				{ "<leader>g", group = "Git: hunks, blame, log, stash, pull requests" },
+				{ "<leader>l", group = "LSP: rename, actions, imports, format" },
+				{ "<leader>s", group = "Search: grep, files, symbols, diagnostics" },
+				{ "<leader>S", group = "Session: save, load" },
+				{ "<leader>u", group = "Toggle: wrap, numbers, hints, spelling" },
+				{ "<leader>Y", group = "Copy: path:line reference, code, diagnostics" },
+				{ "<leader>gt", group = "Toggle: line blame, word diff" },
+			},
 			{ "<leader>q", "<cmd>bdelete<cr>", desc = "Close buffer" },
 			{ "<leader>L", "<cmd>Lazy<cr>", desc = "Lazy.nvim" },
 
-			{ "<leader>b", group = "Buffer" },
 			{ "<leader>bo", "<cmd>%bdelete|edit#|bdelete#<cr>", desc = "Close other buffers" },
 
-			{ "<leader>s", group = "Search" },
 			{ "<leader>sc", "<cmd>BrowseCommitFiles<cr>", desc = "Browse files in commit" },
 
-			{ "<leader>u", group = "Toggle" },
-
-			{ "<leader>S", group = "Session" },
 			{ "<leader>Ss", session.save_session, desc = "Save Git session" },
 			{ "<leader>Sl", session.load_session, desc = "Load Git session" },
 
 			{ "<leader>m", "<cmd>Mason<cr>", desc = "Mason" },
 
-			{ "<leader>l", group = "LSP" },
 			{ "<leader>lo", ts.organize_imports, desc = "Organize Imports" },
 			{ "<leader>ls", ts.sort_imports, desc = "Sort Imports" },
 			{ "<leader>lS", "<cmd>LspStart<cr>", desc = "Start LSP" },
@@ -46,8 +55,6 @@ return {
 			{ "<leader>ly", "<cmd>CopyDiag<cr>", desc = "Copy diagnostic" },
 			{ "<leader>lI", "<cmd>LspInfo<CR>", desc = "LSP Info" },
 
-			{ "<leader>g", group = "Git" },
-			{ "<leader>d", group = "DiffView" },
 			{ "<leader>da", "<cmd>DiffviewOpen<cr>", desc = "Open Diffview (merge conflicts)" },
 			{ "<leader>de", "<cmd>DiffviewFileHistory %<cr>", desc = "Browse commits on this file" },
 			{ "<leader>dE", "<cmd>DiffviewFileHistory<cr>", desc = "Browse commits on this branch" },
